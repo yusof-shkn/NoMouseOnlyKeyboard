@@ -12,8 +12,11 @@ fi
 err=$(mktemp)
 wl-kbptr -o modes=floating,click -o mode_floating.source=detect 2>"$err"
 status=$?
-# Failed and printed an error (a normal click or Escape prints nothing)
-if [ $status -ne 0 ] && [ -s "$err" ]; then
-    notify-send -u critical "Keyboard pointer failed" "$(tail -n 2 "$err")"
+# Only report real failures. wl-kbptr always prints "info:" lines, exits 0 on a
+# click or Escape, and gets killed (exit >= 128) when the key is pressed again
+# to close it, so: non-zero, not killed, and an actual error line.
+if [ $status -ne 0 ] && [ $status -lt 128 ]; then
+    msg=$(sed 's/\x1b\[[0-9;]*m//g' "$err" | grep -iE '^err:|error' | tail -n 2)
+    [ -n "$msg" ] && notify-send -u normal "Keyboard pointer failed" "$msg"
 fi
 rm -f "$err"
