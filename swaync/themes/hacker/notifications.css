@@ -1,0 +1,160 @@
+@import '../../colors.css';
+
+/* === Derived dynamic colors === */
+@define-color base alpha(@surface, 0.8);                      /* translucent blurred base */
+@define-color surface_custom alpha(@surface_container_high,0.8);
+@define-color hovercolor alpha(@surface_container_high,0.8);
+@define-color activecolor @primary_container;
+
+@define-color buttoncolor @surface_container_high;
+@define-color hoverbutton @surface_container_highest;
+@define-color activebutton @primary_container;
+
+@define-color bordercolor @outline_variant;
+@define-color fontcolor @on_surface;
+@define-color text @on_surface;
+
+
+* {
+  font-size: 1rem;
+  font-weight: 900;
+  all: unset;
+  font-family: "JetBrains Mono", "Font Awesome 7 Free", "Font Awesome 7 Brands", "Font Awesome 6 Free", "Font Awesome 6 Brands", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+  transition: 200ms;
+}
+
+.widget-mpris {
+  all: unset;
+}
+
+
+
+.floating-notifications.background .notification-row .notification-background .notification {
+    background-color: @surface;
+    border-radius: 0px;
+    background: @surface_container_low;
+    border: 1px solid @outline_variant;
+    opacity:1.0;
+    margin:10px;
+    margin-right:18px;
+    box-shadow: 1 1 5 1px @shadow;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification.critical {
+    background-color: @surface;
+    border-radius: 0px;
+    background: @surface_container_low;
+    border: 1px solid @outline_variant;
+    opacity:1.0;
+    margin:10px;
+    margin-right:18px;
+    box-shadow: 1 1 5 1px @shadow;
+}
+
+/*This is the margin for the floating notifications on desktop only!*/
+
+.floating-notifications.background
+  .notification-row
+  .notification-background
+  .notification
+  .notification-content {
+  margin: 0rem;
+}
+
+.floating-notifications.background
+  .notification-row
+  .notification-background
+  .notification
+  > *:last-child
+  > * {
+  min-height: 1.5em;
+}
+
+.floating-notifications.background
+  .notification-row
+  .notification-background
+  .notification
+  > *:last-child
+  > *
+  .notification-action {
+  border-radius: 0.5rem;
+  background-color: alpha(@crust, 0.95);
+  margin: 0.4rem;
+  border: 1px solid @outline_variant;
+}
+
+.floating-notifications.background
+  .notification-row
+  .notification-background
+  .notification
+  > *:last-child
+  > *
+  .notification-action:hover {
+  background-color: @hover;
+  border: 1px solid @primary;
+}
+
+.floating-notifications.background
+  .notification-row
+  .notification-background
+  .notification
+  > *:last-child
+  > *
+  .notification-action:active {
+  background-color: @primary;
+  color: @text;
+}
+
+
+.summary {
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 5px 15px;
+}
+
+.body {
+  padding: 5px 15px;
+  font-size: 0.8rem;
+}
+
+.floating-notifications.background
+  .notification-row
+  .notification-background
+  .close-button {
+  background: transparent;
+  border-radius: 0px;
+  color: @text;
+  background-color: alpha(#fff, 0.5);
+  margin: 0px;
+  padding: 2px;
+}
+
+.floating-notifications.background
+  .notification-row
+  .notification-background
+  .close-button:hover {
+  background-color: @primary;
+  border-radius: 0px;
+}
+
+.floating-notifications.background
+  .notification-row
+  .notification-background
+  .close-button:active {
+  background-color: @primary;
+  color: @text;
+}
+
+.notification.critical progress {
+  background-color: @primary;
+}
+
+.notification.low progress,
+.notification.normal progress {
+  background-color: @primary;
+}
+
+/* Hacker theme: critical notifications get a red left edge */
+.floating-notifications.background .notification-row .notification-background .notification.critical {
+    border-left: 3px solid @error;
+}

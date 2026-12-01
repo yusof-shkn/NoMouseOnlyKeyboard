@@ -1,0 +1,4 @@
+/* Hacker theme colors (fixed palette, written by matugen) */
+@import '../../../../../.config/waybar/colors.css';
+
+@import '../style.css';

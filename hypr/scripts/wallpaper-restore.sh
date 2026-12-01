@@ -16,7 +16,8 @@
 
 ml4w_cache_folder="$HOME/.cache/ml4w/hyprland-dotfiles"
 
-defaultwallpaper="$HOME/.config/ml4w/wallpapers/default.jpg"
+# Hacker theme: your name wallpaper is the default when no wallpaper was picked yet (new laptop)
+defaultwallpaper="$HOME/.config/ml4w/wallpapers/yusof-shokohyan.png"
 
 cachefile="$ml4w_cache_folder/current_wallpaper"
 

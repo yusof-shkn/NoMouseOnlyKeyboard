@@ -1,0 +1,197 @@
+/*
+ * Rofi app launcher, hacker theme (2026-12-01)
+ * Square corners, monospace, green prompt. Previous ML4W version is in
+ * ~/.config/theme-backup-2026-12-01/before-hacker-theme.tar.gz
+ */
+
+/* ---- Configuration ---- */
+configuration {
+    modi:                       "drun,filebrowser,window,run";
+    font:                       "JetBrains Mono 11";
+    show-icons:                 true;
+    display-drun:               "run";
+    display-run:                "cmd";
+    display-filebrowser:        "files";
+    display-window:             "windows";
+    drun-display-format:        "{name}";
+    hover-select:               false;
+    scroll-method:              1;
+    me-select-entry:            "";
+    me-accept-entry:            "MousePrimary";
+    window-format:              "{w} · {c} · {t}";
+}
+
+/* ---- Load font ---- */
+@import "~/.config/ml4w/settings/rofi-font.rasi"
+
+/* ---- Load colors ---- */
+@theme "~/.config/rofi/colors.rasi"
+
+/* ---- Load border width ---- */
+@import "~/.config/ml4w/settings/rofi-border.rasi"
+
+/* ---- Load border radius ---- */
+@import "~/.config/ml4w/settings/rofi-border-radius.rasi"
+
+window {
+    width:                       44em;
+    transparency:                "real";
+    fullscreen:                  false;
+    enabled:                     true;
+    cursor:                      "default";
+    padding:                     0;
+    border:                      1px;
+    border-color:                @primary;
+    border-radius:               0;
+    background-color:            @background;
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     0;
+    padding:                     0;
+    orientation:                 vertical;
+    children:                    [ "inputbar", "listview", "mode-switcher" ];
+    background-color:            transparent;
+}
+
+// Input //
+inputbar {
+    enabled:                     true;
+    padding:                     0.9em 1em;
+    spacing:                     0.6em;
+    children:                    [ "prompt", "textbox-prompt-colon", "entry" ];
+    background-color:            @surface-container-low;
+    border:                      0 0 1px 0;
+    border-color:                @outline-variant;
+}
+
+prompt {
+    text-color:                  @primary;
+    background-color:            transparent;
+}
+
+textbox-prompt-colon {
+    expand:                      false;
+    str:                         ">";
+    text-color:                  @primary;
+    background-color:            transparent;
+}
+
+entry {
+    enabled:                     true;
+    text-color:                  @on-surface;
+    cursor:                      text;
+    placeholder:                 "search";
+    placeholder-color:           @outline;
+    background-color:            transparent;
+}
+
+// List //
+listview {
+    padding:                     0.5em 0;
+    spacing:                     0;
+    enabled:                     true;
+    columns:                     1;
+    lines:                       10;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    fixed-height:                true;
+    cursor:                      "default";
+    background-color:            transparent;
+    text-color:                  @on-surface;
+}
+
+element {
+    enabled:                     true;
+    spacing:                     0.8em;
+    padding:                     0.45em 1em;
+    cursor:                      pointer;
+    border:                      0 0 0 2px;
+    border-color:                transparent;
+    background-color:            transparent;
+    text-color:                  @on-surface-variant;
+}
+
+element selected.normal {
+    background-color:            @surface-container-high;
+    border-color:                @primary;
+    text-color:                  @primary;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:            transparent;
+    text-color:                  @on-surface-variant;
+}
+
+element normal.urgent,
+element alternate.urgent,
+element selected.urgent {
+    background-color:            transparent;
+    text-color:                  @error;
+}
+
+element normal.active,
+element alternate.active {
+    background-color:            transparent;
+    text-color:                  @on-surface;
+}
+
+element selected.active {
+    background-color:            @surface-container-high;
+    text-color:                  @primary;
+}
+
+element-icon {
+    size:                        1.4em;
+    cursor:                      inherit;
+    background-color:            transparent;
+    text-color:                  inherit;
+}
+
+element-text {
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+    cursor:                      inherit;
+    background-color:            transparent;
+    text-color:                  inherit;
+}
+
+// Modes //
+mode-switcher {
+    enabled:                     true;
+    spacing:                     0;
+    background-color:            @surface-container-low;
+    border:                      1px 0 0 0;
+    border-color:                @outline-variant;
+}
+
+button {
+    padding:                     0.5em;
+    cursor:                      pointer;
+    background-color:            transparent;
+    text-color:                  @outline;
+}
+
+button selected {
+    background-color:            transparent;
+    text-color:                  @primary;
+}
+
+// Error message //
+error-message {
+    padding:                     1em;
+    text-color:                  @on-surface;
+    background-color:            @background;
+    children:                    [ "textbox" ];
+}
+
+textbox {
+    text-color:                  inherit;
+    background-color:            inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}

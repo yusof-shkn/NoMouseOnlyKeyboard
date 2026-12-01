@@ -1,0 +1,276 @@
+/*
+ * Hacker theme for Waybar (2026-12-01)
+ * One flat bar, monospace text, a single green accent.
+ * Colors come from colors.css (fixed palette in ~/.config/matugen/templates-hacker).
+ */
+
+* {
+    font-family: "JetBrains Mono", "Font Awesome 7 Free", "Font Awesome 7 Brands",
+        "Font Awesome 6 Free", "Font Awesome 6 Brands", FontAwesome, "Material Icons", monospace;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: alpha(@surface, 0.94);
+    color: @on_surface;
+    border-bottom: 1px solid @outline_variant;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    background: transparent;
+    background-image: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+label.module {
+    color: @on_surface_variant;
+    padding: 0 9px;
+    margin: 0;
+}
+
+label.module:hover {
+    color: @on_surface;
+}
+
+/* -----------------------------------------------------
+ * Launcher: a green ">_" block, like a prompt
+ * ----------------------------------------------------- */
+
+#custom-appmenu {
+    background: @primary;
+    color: @on_primary;
+    font-weight: 800;
+    padding: 0 12px;
+}
+
+#custom-appmenu:hover {
+    background: @primary_fixed;
+    color: @on_primary;
+}
+
+/* -----------------------------------------------------
+ * Workspaces
+ * ----------------------------------------------------- */
+
+#workspaces {
+    margin: 0 6px 0 2px;
+}
+
+#workspaces button {
+    color: @on_surface_variant;
+    padding: 0 9px;
+    min-width: 0;
+    box-shadow: inset 0 -2px transparent;
+}
+
+#workspaces button.empty {
+    color: @outline;
+}
+
+#workspaces button.active {
+    color: @primary;
+    background: alpha(@primary, 0.08);
+    box-shadow: inset 0 -2px @primary;
+}
+
+#workspaces button:hover {
+    color: @on_surface;
+    background: @surface_container_high;
+}
+
+#workspaces button.urgent {
+    color: @error;
+    box-shadow: inset 0 -2px @error;
+}
+
+/* -----------------------------------------------------
+ * Taskbar and quick links
+ * ----------------------------------------------------- */
+
+#taskbar {
+    margin: 0 4px;
+}
+
+#taskbar button {
+    padding: 0 6px;
+    box-shadow: inset 0 -2px transparent;
+}
+
+#taskbar button.active {
+    background: @surface_container_high;
+    box-shadow: inset 0 -2px @outline;
+}
+
+#taskbar button:hover {
+    background: @surface_container_high;
+}
+
+#quicklinks label.module {
+    padding: 0 7px;
+}
+
+#quicklinks label.module:hover {
+    color: @primary;
+}
+
+/* -----------------------------------------------------
+ * Clock
+ * ----------------------------------------------------- */
+
+#clock {
+    color: @on_surface;
+    font-weight: 600;
+    padding: 0 12px;
+}
+
+#clock:hover {
+    color: @primary;
+}
+
+/* -----------------------------------------------------
+ * Right side
+ * ----------------------------------------------------- */
+
+#pulseaudio:hover,
+#bluetooth:hover,
+#network:hover,
+#battery:hover,
+#custom-tools:hover,
+#custom-system:hover {
+    color: @primary;
+}
+
+#pulseaudio.muted,
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @outline;
+}
+
+#network.disconnected {
+    color: @error;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @primary;
+}
+
+#battery.warning:not(.charging) {
+    color: @tertiary;
+}
+
+@keyframes blink {
+    to {
+        color: @on_surface;
+    }
+}
+
+#battery.critical:not(.charging) {
+    color: @error;
+    animation: blink 1s steps(2) infinite;
+}
+
+#custom-updates.yellow {
+    color: @tertiary;
+}
+
+#custom-updates.red {
+    color: @error;
+}
+
+/* hardware drawer: "D 52% / C 8% / M 61% / K us" */
+#disk,
+#cpu,
+#memory,
+#language {
+    color: @on_surface_variant;
+    padding: 0 3px;
+}
+
+#power-profiles-daemon.performance {
+    color: @tertiary;
+}
+
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+#custom-notification {
+    font-family: "Material Icons";
+    font-size: 16px;
+    color: @on_surface_variant;
+}
+
+#custom-notification:hover {
+    color: @primary;
+}
+
+#custom-exit {
+    color: @on_surface_variant;
+    padding: 0 12px 0 9px;
+}
+
+#custom-exit:hover {
+    color: @error;
+}
+
+/* -----------------------------------------------------
+ * Tooltips and tray menus
+ * ----------------------------------------------------- */
+
+tooltip {
+    background: @surface_container;
+    border: 1px solid @outline_variant;
+    border-radius: 0;
+}
+
+tooltip label {
+    color: @on_surface;
+    padding: 2px 4px;
+}
+
+menu {
+    background: @surface_container;
+    border: 1px solid @outline_variant;
+    border-radius: 0;
+    color: @on_surface;
+}
+
+menu menuitem:hover {
+    background: alpha(@primary, 0.15);
+    color: @primary;
+}
+
+/* -----------------------------------------------------
+ * Display-only workspaces (custom/workspaces, 2026-12-01)
+ * Colors and the active underline come from the script's markup.
+ * ----------------------------------------------------- */
+
+#custom-workspaces {
+    padding: 0 12px;
+    margin: 0 4px 0 0;
+}

@@ -58,7 +58,8 @@ blurredwallpaper="$ml4w_cache_folder/blurred_wallpaper.png"
 squarewallpaper="$ml4w_cache_folder/square_wallpaper.png"
 rasifile="$ml4w_cache_folder/current_wallpaper.rasi"
 blurfile="$HOME/.config/ml4w/settings/blur.sh"
-defaultwallpaper="$HOME/.config/ml4w/wallpapers/default.jpg"
+# Hacker theme: your name wallpaper is the default when no wallpaper was picked yet (new laptop)
+defaultwallpaper="$HOME/.config/ml4w/wallpapers/yusof-shokohyan.png"
 wallpapereffect="$HOME/.config/ml4w/settings/wallpaper-effect.sh"
 blur="50x30"
 blur=$(cat $blurfile)

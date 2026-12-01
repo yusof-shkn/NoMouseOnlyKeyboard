@@ -1,0 +1,96 @@
+# -----------------------------------------------------
+# CUSTOMIZATION
+# -----------------------------------------------------
+POSH=agnoster
+
+# -----------------------------------------------------
+# oh-myzsh themes: https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
+# -----------------------------------------------------
+# ZSH_THEME=robbyrussell
+
+# -----------------------------------------------------
+# oh-my-zsh plugins
+# -----------------------------------------------------
+plugins=(
+    git
+    sudo
+    web-search
+    archlinux
+    zsh-autosuggestions
+    zsh-syntax-highlighting
+    fast-syntax-highlighting
+    copyfile
+    copybuffer
+    dirhistory
+)
+
+# Set-up oh-my-zsh
+source $ZSH/oh-my-zsh.sh
+
+# -----------------------------------------------------
+# Set-up FZF key bindings (CTRL R for fuzzy history finder)
+# -----------------------------------------------------
+source <(fzf --zsh)
+
+# zsh history
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt appendhistory
+
+# -----------------------------------------------------
+# Prompt: Kali Linux style (2026-12-01)
+#
+#   ┌──(user㉿host)-[~/path]-[git-branch]
+#   └─$
+#
+# Same as Kali's default zsh "twoline" prompt, plus the git branch (only
+# inside a repo) and Kali's optional exit-code / background-jobs info on the
+# right. Colors are the terminal's ANSI green/blue, so they follow the theme.
+# This file overrides ~/.config/zshrc/20-customization (ML4W custom folder);
+# the old oh-my-posh prompt is commented out at the bottom.
+# -----------------------------------------------------
+setopt prompt_subst
+autoload -Uz vcs_info
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:*' check-for-changes true
+zstyle ':vcs_info:*' unstagedstr '*'
+zstyle ':vcs_info:*' stagedstr '+'
+zstyle ':vcs_info:git:*' formats '%b%u%c'
+zstyle ':vcs_info:git:*' actionformats '%b|%a%u%c'
+
+# Python virtualenvs: shown as (venv)─ like Kali, not by the venv script itself
+export VIRTUAL_ENV_DISABLE_PROMPT=1
+
+_kali_prompt_symbol='㉿'
+_kali_newline_before_prompt=yes
+
+_kali_precmd() {
+    vcs_info
+    # git segment: -[branch] in yellow, only inside a repo (% escaped for the prompt)
+    if [[ -n $vcs_info_msg_0_ ]]; then
+        _kali_git="-[%F{yellow}${vcs_info_msg_0_//\%/%%}%F{%(#.blue.green)}]"
+    else
+        _kali_git=""
+    fi
+    # Kali prints an empty line before every prompt except the first one
+    if [[ $_kali_newline_before_prompt == yes ]]; then
+        if [[ -z $_kali_first_prompt_done ]]; then
+            _kali_first_prompt_done=1
+        else
+            print ""
+        fi
+    fi
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _kali_precmd
+
+# Green lines and brackets, bold blue user㉿host, bold path, blue $.
+# As root: blue lines, red user㉿host and a red # (like Kali).
+PROMPT=$'%F{%(#.blue.green)}┌──${VIRTUAL_ENV:+($(basename $VIRTUAL_ENV))─}(%B%F{%(#.red.blue)}%n'$_kali_prompt_symbol$'%m%b%F{%(#.blue.green)})-[%B%F{reset}%(6~.%-1~/…/%4~.%5~)%b%F{%(#.blue.green)}]${_kali_git}\n└─%B%(#.%F{red}#.%F{blue}$)%b%F{reset} '
+
+# Right side: exit code of the last command when it failed, number of background jobs
+RPROMPT=$'%(?.. %? %F{red}%B⨯%b%F{reset})%(1j. %j %F{yellow}%B⚙%b%F{reset}.)'
+
+# Old prompt (oh-my-posh):
+# eval "$(oh-my-posh init zsh --config $HOME/.config/ohmyposh/zen.toml)"

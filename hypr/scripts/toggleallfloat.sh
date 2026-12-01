@@ -6,7 +6,7 @@
 # /_/   \_\_|_|_| |_|\___/ \__,_|\__|
 #
 
-hyprctl dispatch workspaceopt allfloat
+hyprctl eval 'toggle_allfloat()'
 
 # Notifications
 source "$HOME/.config/ml4w/scripts/ml4w-notification-handler"

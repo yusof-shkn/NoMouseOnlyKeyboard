@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Power menu. Top/bottom margin = 27% of the (scaled) screen height.
+# Fixed 2026-12-01: Hyprland 0.57 reports scale as "1" instead of "1.00", so the old
+# "remove the dot and divide" math gave a 29160px margin and wlogout crashed.
+res_h=$(hyprctl -j monitors | jq '.[] | select(.focused==true) | .height')
+h_scale=$(hyprctl -j monitors | jq '.[] | select(.focused==true) | .scale')
+w_margin=$(awk -v h="$res_h" -v s="$h_scale" 'BEGIN { printf "%d", h * 0.27 / s }')
+wlogout -b 5 -T $w_margin -B $w_margin

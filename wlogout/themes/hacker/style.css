@@ -1,0 +1,56 @@
+/*
+ * wlogout power menu, hacker theme (2026-12-01)
+ * Dark overlay, square tiles, green outline on hover.
+ */
+@import '../../colors.css';
+
+* {
+    font-family: "JetBrains Mono", FontAwesome, monospace;
+    background-image: none;
+    box-shadow: none;
+    transition: 80ms;
+}
+
+window {
+    background: alpha(@surface_container_lowest, 0.92);
+    font-size: 12pt;
+}
+
+button {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18%;
+    border-radius: 0;
+    border: 1px solid @outline_variant;
+    color: @on_surface_variant;
+    background-color: @surface_container_low;
+    margin: 8px;
+    min-width: 150px;
+    min-height: 150px;
+}
+
+button:focus {
+    border-color: @outline;
+    background-color: @surface_container;
+    color: @on_surface;
+}
+
+button:hover {
+    border-color: @primary;
+    background-color: alpha(@primary, 0.10);
+    color: @primary;
+}
+
+#shutdown:hover,
+#reboot:hover {
+    border-color: @error;
+    background-color: alpha(@error, 0.10);
+    color: @error;
+}
+
+#lock      { background-image: image(url("../../icons/lock.png")); }
+#logout    { background-image: image(url("../../icons/logout.png")); }
+#suspend   { background-image: image(url("../../icons/suspend.png")); }
+#hibernate { background-image: image(url("../../icons/hibernate.png")); }
+#shutdown  { background-image: image(url("../../icons/shutdown.png")); }
+#reboot    { background-image: image(url("../../icons/reboot.png")); }

@@ -1,0 +1,51 @@
+{
+    // Hacker theme (2026-12-01): one flat full-width bar, monospace, green accent.
+    // Module behaviour comes from ~/.config/waybar/modules.json; the few keys
+    // below only override how some modules look.
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "margin-top": 0,
+    "margin-bottom": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "spacing": 0,
+    "include": [
+        "~/.config/ml4w/settings/waybar-quicklinks.json",
+        "~/.config/waybar/modules.json"
+    ],
+    "modules-left": [
+        "custom/appmenu",
+        "custom/workspaces",
+        "wlr/taskbar",
+        "group/quicklinks"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "custom/updates",
+        "pulseaudio",
+        "bluetooth",
+        "network",
+        "battery",
+        "group/hardware",
+        "group/tools",
+        "tray",
+        "custom/notification",
+        "custom/exit"
+    ],
+
+    "custom/appmenu": { "format": ">_" },
+    // Display-only workspace numbers: clicking/scrolling does nothing, switch with
+    // SUPER+1..0. (hyprland/workspaces always switches on click; no option to stop it.)
+    "custom/workspaces": {
+        "exec": "python3 -I ~/.config/hypr/scripts/waybar-workspaces.py",
+        "return-type": "json",
+        "restart-interval": 2,
+        "tooltip": false
+    },
+    "clock": { "format": "{:%a %d %b  %H:%M}" },
+    "wlr/taskbar": { "icon-size": 16 },
+    "tray": { "icon-size": 16, "spacing": 8 }
+}
