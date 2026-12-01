@@ -1,17 +1,19 @@
 #!/bin/bash
+# Keyboard pointer toggle (SUPER+M / Alt+M).
+# Press once: hints appear on clickable spots. Press again: close it.
+# 2026-12-01: toggle by process name instead of a saved PID (a stale PID could
+# kill an unrelated program), and show a notification if wl-kbptr fails to
+# start (e.g. after an OpenCV update: rebuild it, see README).
 
-PIDFILE="/tmp/wl-kbptr.pid"
-
-# If already running, kill it and exit
-if [ -f "$PIDFILE" ]; then
-    PID=$(cat "$PIDFILE")
-    if kill -0 "$PID" 2>/dev/null; then
-        kill "$PID"
-        rm -f "$PIDFILE"
-        exit 0
-    fi
+if pkill -x wl-kbptr; then
+    exit 0
 fi
 
-# Not running — start it and save PID
-wl-kbptr -o modes=floating,click -o mode_floating.source=detect &
-echo $! > "$PIDFILE"
+err=$(mktemp)
+wl-kbptr -o modes=floating,click -o mode_floating.source=detect 2>"$err"
+status=$?
+# Failed and printed an error (a normal click or Escape prints nothing)
+if [ $status -ne 0 ] && [ -s "$err" ]; then
+    notify-send -u critical "Keyboard pointer failed" "$(tail -n 2 "$err")"
+fi
+rm -f "$err"
