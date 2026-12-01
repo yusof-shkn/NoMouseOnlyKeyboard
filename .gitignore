@@ -1,90 +1,44 @@
-# Browser data (private/large)
-BraveSoftware/
-google-chrome/
-chromium/
-mozilla/
-spotify/
+# This repo lives in ~/.config, which also holds browser profiles, login
+# tokens (gh, ngrok), saved remote logins (remmina) and app caches.
+# So: ignore EVERYTHING by default and only allow the dotfile folders below.
+# To add a new folder to the repo, add a "!/name/" line here.
+/*
 
-# App data (Electron/Chromium-based — cache, cookies, GPU data)
-Code/
-pgadmin4/
-torbrowser/
-sidepad
+!/.gitignore
+!/README.md
 
-# App caches and logs
-obs-studio/
-pulse/
-systemd/
-dconf/
-nautilus/
-Thunar/
-xfce4/
-Mousepad/
-libreoffice/
-kdeconnect/
-menus/
+# Hyprland (Lua config for Hyprland 0.57+, scripts, lock/idle)
+!/hypr/
+# Hacker theme: bar, launcher, terminal, colors, notifications, power menu
+!/waybar/
+!/rofi/
+!/kitty/
+!/matugen/
+!/swaync/
+!/wlogout/
+# zsh (Kali-style prompt in zshrc/custom/) and ML4W settings/scripts
+!/zshrc/
+!/ml4w/
+# Other tools
+!/cava/
+!/dunst/
+!/ghostty/
+!/git/
+!/Kvantum/
+!/lan-mouse/
+!/plover/
+!/wl-kbptr/
 
-# KDE/Qt private configs
-kwalletrc
-okularpartrc
-okularrc
-calligrastagerc
-emaildefaults
-QtProject.conf
+# ---- Inside the allowed folders ----
 
-# Package manager cache
-yay/
+# ML4W stock wallpapers are 38 MB; keep only the theme wallpaper
+/ml4w/wallpapers/*
+!/ml4w/wallpapers/yusof-shokohyan.png
 
-# Misc private/generated
-mimeapps.list
-user-dirs.dirs
-user-dirs.locale
-welcome_news_latest_date_file
-pavucontrol.ini
-EOS-greeter.conf
-pupgui/
-qt5ct/
-xarchiver/
-ml4w-dotfiles-installer/
-com.ml4w.calendar/
-com.ml4w.hyprlandsettings/
-fetch/
-go/
-nwg-displays/
-nwg-look/
-swappy/
-wallust/
-wezterm/
-qutebrowser/
-quickshell/
-sidepad/
-waypaper/
-
-# Private TLS key for lan-mouse (never commit)
-lan-mouse/lan-mouse.pem
+# Private keys (lan-mouse TLS key) — never commit
 *.pem
 
-# Symlinks (already managed by ml4w dotfiles)
-bashrc
-btop
-chromium-flags.conf
-edge-flags.conf
-fastfetch
-fish
-gtk-3.0
-gtk-4.0
-kitty
-matugen
-ml4w
-nvim
-nwg-dock-hyprland
-ohmyposh
-qt6ct
-rofi
-swaync
-vim
-walker
-waybar
-wlogout
-xsettingsd
-zshrc
+# Claude Code local settings, Python caches, logs
+.claude/
+__pycache__/
+*.log

@@ -1,12 +1,64 @@
+datafile=/usr/share/calligra/thesaurus/thesaurus.txt
+
+[MainWindow]
+1920x1080 screen: Window-Maximized=true
+ko_geometry=AdnQywADAAAAAAAAAAAAAAAAA7UAAAH0AAAAAAAAAAAAAAO1AAAB9AAAAAACAAAAB4AAAAAAAAAAAAAAA7UAAAH0
+ko_windowstate=AAAA/wAAAAD9AAAAAgAAAAAAAAAAAAAAAPwCAAAAAfsAAAAUAFMAdABlAG4AYwBpAGwAQgBvAHgAAAAAAP////8AAACdAP///wAAAAEAAAO2AAABqPwCAAAAA/sAAAAgAHMAaABhAHIAZQBkAHQAbwBvAGwAZABvAGMAawBlAHIAAAAATQAAAGsAAABrAP////sAAAAoAFMAbgBhAHAARwB1AGkAZABlACAAUAByAG8AcABlAHIAdABpAGUAcwAAAAAA/////wAAABgA////+wAAAA4ATQBvAGQAZQBCAG8AeAEAAABNAAABqAAAAIoA///+AAAAAAAAAZAAAAAEAAAABAAAAAgAAAAI/AAAAAEAAAACAAAAAQAAABYAbQBhAGkAbgBUAG8AbwBsAEIAYQByAQAAAAD/////AAAAAAAAAAA=
+
 [Recent Dirs]
-OpenDialog[$e]=$HOME/Downloads,$HOME/Documents
+OpenDialog[$e]=$HOME/Downloads,$HOME/Downloads/Telegram Desktop,$HOME/Documents
 
 [RecentFiles]
-File1[$e]=$HOME/Downloads/insurance_approvals_report_2026-04-09.csv
-Name1[$e]=insurance_approvals_report_2026-04-09.csv
+File1[$e]=$HOME/Downloads/Telegram Desktop/MEDIGO.xlsx
+File10[$e]=$HOME/Downloads/products-template.csv
+File2[$e]=$HOME/Documents/Mastersheet AFGHANI FAMILIES yousuf.xlsx
+File3[$e]=$HOME/Downloads/ccms-overview-2026-10-27.xlsx
+File4[$e]=$HOME/Downloads/ccms-overview-2026-10-27 (1).xlsx
+File5[$e]=$HOME/Downloads/people.csv
+File6[$e]=$HOME/Downloads/products.xlsx
+File7[$e]=$HOME/Downloads/Telegram Desktop/Medigo pricelist 18-7-26-1.xlsx
+File8[$e]=$HOME/Downloads/Telegram Desktop/VendorList.xlsx
+File9[$e]=$HOME/Downloads/Telegram Desktop/CustomerList.xlsx
+Name1[$e]=MEDIGO.xlsx
+Name10[$e]=products-template.csv
+Name2[$e]=Mastersheet AFGHANI FAMILIES yousuf.xlsx
+Name3[$e]=ccms-overview-2026-10-27.xlsx
+Name4[$e]=ccms-overview-2026-10-27 (1).xlsx
+Name5[$e]=people.csv
+Name6[$e]=products.xlsx
+Name7[$e]=Medigo pricelist 18-7-26-1.xlsx
+Name8[$e]=VendorList.xlsx
+Name9[$e]=CustomerList.xlsx
+
+[Stencil Box]
+viewMode=1
 
 [calligra]
+DockerPlugins=calligra_docker_defaults,calligra_docker_stencils
+DockerPluginsDisabled=
 ShapePlugins=braindump_shape_web,calligra_shape_artistictext,calligra_shape_chart,calligra_shape_formula,calligra_shape_music,calligra_shape_paths,calligra_shape_picture,calligra_shape_plugin,calligra_shape_text,calligra_shape_threed,calligra_shape_vector,calligra_shape_video
 ShapePluginsDisabled=
+TextEditingPlugins=calligra_textediting_autocorrect,calligra_textediting_changecase,calligra_textediting_spellcheck,calligra_textediting_thesaurus
+TextEditingPluginsDisabled=
 ToolPlugins=calligra_tool_basicflakes,calligra_tool_defaults,karbon_tools
 ToolPluginsDisabled=
+
+[calligrasheets][DockWidget ModeBox]
+Collapsed=false
+DockArea=2
+Locked=false
+
+[calligrasheets][DockWidget SnapGuide Properties]
+Collapsed=false
+DockArea=2
+Locked=false
+
+[calligrasheets][DockWidget StencilBox]
+Collapsed=false
+DockArea=1
+Locked=false
+
+[calligrasheets][DockWidget sharedtooldocker]
+Collapsed=false
+DockArea=2
+Locked=false
