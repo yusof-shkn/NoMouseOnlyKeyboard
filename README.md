@@ -189,10 +189,20 @@ on them does nothing (`hypr/scripts/waybar-workspaces.py`).
   `Hyprland --verify-config -c ~/.config/hypr/hyprland.lua`.
   `hyprctl dispatch` takes Lua now, e.g.
   `hyprctl dispatch 'hl.dsp.focus({ workspace = "2" })'`.
-- **wl-kbptr breaks when OpenCV updates** (error about
-  `libopencv_imgproc.so.5xx`). Rebuild it: `yay -S --rebuild wl-kbptr`.
-  With OpenCV 5.1 the AUR build also needs `dependency('opencv4')` changed to
-  `dependency(['opencv5', 'opencv4'])` in its `meson.build`.
+- **wl-kbptr (Alt+M / Super+M) breaks when OpenCV updates** (error about
+  `libopencv_imgproc.so.5xx`, shown as a notification). The AUR package
+  0.4.1-2 does not build with OpenCV 5.1, so build it by hand with two fixes
+  (run in a normal terminal, without a leading `!`):
+
+  ```bash
+  rm -rf /tmp/wl-kbptr && git clone https://aur.archlinux.org/wl-kbptr.git /tmp/wl-kbptr && cd /tmp/wl-kbptr
+  makepkg -o -C
+  sed -i "s/dependency('opencv4')/dependency(['opencv5', 'opencv4'])/" src/wl-kbptr-0.4.1/meson.build
+  sed -i 's|#include <opencv2/imgproc.hpp>|#include <opencv2/imgproc.hpp>\n#include <opencv2/geometry.hpp>|' src/wl-kbptr-0.4.1/src/target_detection.cpp
+  makepkg -ei
+  ```
+
+  Once the AUR package is updated, `yay -S --rebuild wl-kbptr` is enough.
 - The ML4W Settings app still edits the old `hypr/conf/*.conf` files, so its
   Hyprland options no longer apply. Edit `hypr/lua/` instead.
 
