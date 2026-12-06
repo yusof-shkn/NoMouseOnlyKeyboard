@@ -161,6 +161,16 @@
     "on-click-right": "hyprlock",
     "tooltip-format": "Left: Power menu\nRight: Lock screen"
   },
+  // Hisense TV (`tv` command): click = keyboard remote, scroll = TV volume, right-click = power
+  "custom/tv": {
+    "exec": "~/.local/bin/tv status --waybar",
+    "return-type": "json",
+    "interval": 10,
+    "on-click": "~/.local/bin/tv-remote-window",
+    "on-click-right": "~/.local/bin/tv power",
+    "on-scroll-up": "~/.local/bin/tv vol up",
+    "on-scroll-down": "~/.local/bin/tv vol down"
+  },
   // SwayNC
   "custom/notification": {
     "tooltip-format": "Left: Notifications\nRight: Do not disturb",

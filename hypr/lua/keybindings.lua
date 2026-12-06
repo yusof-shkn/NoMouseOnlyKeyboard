@@ -48,7 +48,7 @@ end
 -- Applications
 bind(mainMod .. " + RETURN",     exec("~/.config/ml4w/settings/terminal.sh"),    { description = "Open the terminal" })
 bind(mainMod .. " + B",          exec("~/.config/ml4w/settings/browser.sh"),     { description = "Open the browser" })
--- File manager moved to SUPER+R (custom.lua, 2026-12-01); SUPER+E is free.
+-- File manager moved to SUPER+U (custom.lua, 2026-12-04); SUPER+E is free.
 -- bind(mainMod .. " + E",          exec("~/.config/ml4w/settings/filemanager.sh"), { description = "Open the filemanager" })
 bind(mainMod .. " + CTRL + E",   exec("~/.config/ml4w/settings/emojipicker.sh"), { description = "Open the emoji picker" })
 bind(mainMod .. " + CTRL + C",   exec("~/.config/ml4w/settings/calculator.sh"),  { description = "Open the calculator" })
@@ -76,8 +76,8 @@ bind(mainMod .. " + SHIFT + left",  hl.dsp.window.resize({ x = -100, y = 0,    r
 bind(mainMod .. " + SHIFT + down",  hl.dsp.window.resize({ x = 0,    y = 100,  relative = true }), { description = "Increase window height with keyboard" })
 bind(mainMod .. " + SHIFT + up",    hl.dsp.window.resize({ x = 0,    y = -100, relative = true }), { description = "Reduce window height with keyboard" })
 bind(mainMod .. " + G", hl.dsp.group.toggle(), { description = "Toggle window group" })
-bind(mainMod .. " + ALT + left",  hl.dsp.window.swap({ direction = "l" }), { description = "Swap tiled window left" })
-bind(mainMod .. " + ALT + right", hl.dsp.window.swap({ direction = "r" }), { description = "Swap tiled window right" })
+-- 2026-12-06 off: clashed with custom.lua -- bind(mainMod .. " + ALT + left",  hl.dsp.window.swap({ direction = "l" }), { description = "Swap tiled window left" })
+-- 2026-12-06 off: clashed with custom.lua -- bind(mainMod .. " + ALT + right", hl.dsp.window.swap({ direction = "r" }), { description = "Swap tiled window right" })
 bind(mainMod .. " + ALT + up",    hl.dsp.window.swap({ direction = "u" }), { description = "Swap tiled window up" })
 bind(mainMod .. " + ALT + down",  hl.dsp.window.swap({ direction = "d" }), { description = "Swap tiled window down" })
 bind("ALT + Tab", function()
@@ -88,8 +88,8 @@ end, { repeating = true, description = "Cycle between windows" })
 -- Actions
 bind(mainMod .. " + CTRL + R",      exec("hyprctl reload"),                          { description = "Reload Hyprland configuration" })
 bind(mainMod .. " + SHIFT + A",     exec(HYPRSCRIPTS .. "/toggle-animations.sh"),    { description = "Toggle animations" })
-bind(mainMod .. " + PRINT",         exec(HYPRSCRIPTS .. "/screenshot.sh"),           { description = "Take a screenshot" })
-bind(mainMod .. " + SHIFT + S",     exec(HYPRSCRIPTS .. "/screenshot.sh"),           { description = "Take a screenshot" })
+bind(mainMod .. " + PRINT",         exec(HYPRSCRIPTS .. "/screenshot-quick.sh"),           { description = "Take a screenshot" })
+bind(mainMod .. " + SHIFT + S",     exec(HYPRSCRIPTS .. "/screenshot-quick.sh"),           { description = "Take a screenshot" })
 bind(mainMod .. " + CTRL + Q",      exec("~/.config/ml4w/scripts/ml4w-wlogout.sh"),  { description = "Start wlogout" })
 bind(mainMod .. " + SHIFT + W",     exec("waypaper --random"),                       { description = "Change the wallpaper" })
 bind(mainMod .. " + CTRL + W",      exec("waypaper"),                                { description = "Open wallpaper selector" })
@@ -114,10 +114,10 @@ bind("ALT + SHIFT + L", hl.dsp.cursor.move({ x = 1919, y = 540 }), { description
 
 bind(mainMod .. " + CTRL + L",     exec("~/.config/hypr/scripts/power.sh lock"),          { description = "Lock screen" })
 bind(mainMod .. " + SHIFT + H",    exec(HYPRSCRIPTS .. "/hyprshade.sh"),                  { description = "Launch Hyprshade" })
-bind(mainMod .. " + CTRL + right", exec("~/.config/ml4w/scripts/ml4w-sidepad"),           { description = "Open Sidepad" })
-bind(mainMod .. " + CTRL + left",  exec("~/.config/ml4w/scripts/ml4w-sidepad --hide"),    { description = "Close Sidepad" })
+-- 2026-12-06 off: clashed with custom.lua -- bind(mainMod .. " + CTRL + right", exec("~/.config/ml4w/scripts/ml4w-sidepad"),           { description = "Open Sidepad" })
+-- 2026-12-06 off: clashed with custom.lua -- bind(mainMod .. " + CTRL + left",  exec("~/.config/ml4w/scripts/ml4w-sidepad --hide"),    { description = "Close Sidepad" })
 bind(mainMod .. " + S",            exec("~/.config/ml4w/scripts/ml4w-sidepad --init"),    { description = "Init Sidepad" })
-bind(mainMod .. " + SHIFT + S",    exec("~/.config/ml4w/scripts/ml4w-sidepad --select"),  { description = "Select Sidepad" })
+-- 2026-12-06 off: clashed with the screenshot key -- bind(mainMod .. " + SHIFT + S",    exec("~/.config/ml4w/scripts/ml4w-sidepad --select"),  { description = "Select Sidepad" })
 
 -- Workspaces (AZERTY number row, as in fr.conf)
 local azerty = { "ampersand", "eacute", "quotedbl", "apostrophe", "parenleft",
@@ -128,7 +128,7 @@ for i = 1, 10 do
     bind(mainMod .. " + SHIFT + " .. key,    hl.dsp.window.move({ workspace = tostring(i) }), { description = "Move active window to workspace " .. i })
     bind(mainMod .. " + CTRL + " .. key,     exec(HYPRSCRIPTS .. "/moveTo.sh " .. i),         { description = "Move all windows to workspace " .. i })
 end
--- SUPER+Tab opens the app launcher now (custom.lua, 2026-12-01). Use SUPER+scroll for next workspace.
+-- SUPER+Tab is free (app launcher moved to SUPER+I in custom.lua, 2026-12-04). Use SUPER+scroll for next workspace.
 -- bind(mainMod .. " + Tab",          hl.dsp.focus({ workspace = "m+1" }),   { description = "Open next workspace" })
 bind(mainMod .. " + SHIFT + Tab",  hl.dsp.focus({ workspace = "m-1" }),   { description = "Open previous workspace" })
 bind(mainMod .. " + mouse_down",   hl.dsp.focus({ workspace = "e+1" }),   { description = "Open next workspace" })

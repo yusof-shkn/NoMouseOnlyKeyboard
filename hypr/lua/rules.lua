@@ -17,6 +17,8 @@ local function float_rule(name, match, opts)
     hl.window_rule(rule)
 end
 
+-- TV remote (SUPER+D): full screen so it can show the typing box and every shortcut (2026-12-05).
+hl.window_rule({ name = "tv-remote", match = { class = "(tv-remote)" }, fullscreen = true })
 float_rule("pavucontrol",           { class = "(.*org.pulseaudio.pavucontrol.*)" }, { center = true, pin = true, size = "700 600" })
 float_rule("waypaper",              { class = "(.*waypaper.*)" },                   { center = true, pin = true, size = "900 700" })
 float_rule("newelle",               { class = "(io.github.qwersyk.Newelle)" },      { center = true, pin = true, size = "1000 700" })

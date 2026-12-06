@@ -147,6 +147,7 @@ label.module:hover {
  * Right side
  * ----------------------------------------------------- */
 
+#custom-tv:hover,
 #pulseaudio:hover,
 #bluetooth:hover,
 #network:hover,
@@ -156,6 +157,7 @@ label.module:hover {
     color: @primary;
 }
 
+#custom-tv.off,
 #pulseaudio.muted,
 #bluetooth.off,
 #bluetooth.disabled {

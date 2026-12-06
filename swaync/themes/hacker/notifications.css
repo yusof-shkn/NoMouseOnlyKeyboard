@@ -32,8 +32,8 @@
 .floating-notifications.background .notification-row .notification-background .notification {
     background-color: @surface;
     border-radius: 0px;
-    background: @surface_container_low;
-    border: 1px solid @outline_variant;
+    background: @surface;
+    border: 1px solid @primary;
     opacity:1.0;
     margin:10px;
     margin-right:18px;
@@ -43,8 +43,8 @@
 .floating-notifications.background .notification-row .notification-background .notification.critical {
     background-color: @surface;
     border-radius: 0px;
-    background: @surface_container_low;
-    border: 1px solid @outline_variant;
+    background: @surface;
+    border: 1px solid @error;
     opacity:1.0;
     margin:10px;
     margin-right:18px;
@@ -107,6 +107,7 @@
 
 
 .summary {
+  color: @primary;
   font-weight: 800;
   font-size: 1.15rem;
   padding: 5px 15px;

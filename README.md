@@ -51,8 +51,13 @@ This repo **is** `~/.config`. A strict `.gitignore` keeps everything else in
    yay -S hyprland waybar rofi kitty swaync wlogout hyprlock hypridle \
           hyprpaper waypaper imagemagick jq socat grim \
           ttf-jetbrains-mono ttf-jetbrains-mono-nerd otf-font-awesome \
-          wl-kbptr lan-mouse
+          wl-kbptr lan-mouse \
+          grimblast-git slurp wl-clipboard hyprpicker tesseract tesseract-data-eng zbar wf-recorder
    ```
+
+   The last line is for SUPER+P (screenshot menu) and SUPER+Shift+P (copy text from the
+   screen, scan a QR code, pick a color, record the screen). On an Intel laptop also add
+   `intel-media-driver`, so recordings are encoded by the GPU.
 
 3. **Make `~/.config` this repo.** ML4W puts symlinks where this repo has real
    folders, so move those out of the way first (they go to `~/.config-backup`):

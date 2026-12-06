@@ -13,11 +13,10 @@ local function bind(keys, action, opts)
 end
 
 -- Apps
--- App launcher / search: moved from SUPER+D to SUPER+Tab on 2026-12-01 (SUPER+D is now free).
--- SUPER+Tab used to be "next workspace" in keybindings.lua; that bind was removed there.
-bind(mainMod .. " + Tab", exec(HYPRSCRIPTS .. "/launcher.sh"),            { description = "App launcher (search)" })
--- File manager: moved from SUPER+E (keybindings.lua) to SUPER+R on 2026-12-01.
-bind(mainMod .. " + R", exec("~/.config/ml4w/settings/filemanager.sh"),   { description = "Open the filemanager" })
+-- App launcher / search: SUPER+D -> SUPER+Tab (2026-12-01) -> SUPER+I (2026-12-04). SUPER+D and SUPER+Tab are free.
+bind(mainMod .. " + I", exec(HYPRSCRIPTS .. "/launcher.sh"),            { description = "App launcher (search)" })
+-- File manager: SUPER+E (keybindings.lua) -> SUPER+R (2026-12-01) -> SUPER+U (2026-12-04). SUPER+R is free.
+bind(mainMod .. " + U", exec("~/.config/ml4w/settings/filemanager.sh"),   { description = "Open the filemanager" })
 bind(mainMod .. " + C", exec("code"),                                     { description = "VSCode" })
 bind(mainMod .. " + W", exec("~/.config/ml4w/settings/browser.sh"),       { description = "Browser" })
 -- Cast / screen sharing (like Win+K on Windows)
@@ -87,10 +86,18 @@ bind(mainMod .. " + ALT + right", hl.dsp.window.move({ workspace = "r+1" }), { d
 bind(mainMod .. " + M", exec(HYPRSCRIPTS .. "/wl-kbptr-toggle.sh"), { description = "Keyboard pointer" })
 bind("ALT + M", exec(HYPRSCRIPTS .. "/wl-kbptr-toggle.sh"), { description = "Keyboard pointer" })
 
+-- TV remote (Hisense TV, `tv` command in ~/.local/bin, service tvremote): SUPER+D opens a full-screen
+-- keyboard remote: typing goes into the TV's search box, arrows/Enter/Esc move, Ctrl keys do the rest
+-- (Ctrl+Q closes). Added 2026-12-05.
+bind(mainMod .. " + D", exec("~/.local/bin/tv-remote-window"), { description = "TV remote" })
+
 -- Download mode (toggle sleep/suspend inhibition)
 bind(mainMod .. " + N", exec(HYPRSCRIPTS .. "/download-mode.sh"), { description = "Download mode" })
 -- Screenshot
-bind(mainMod .. " + P", exec(HYPRSCRIPTS .. "/screenshot.sh"), { description = "Screenshot" })
+-- 2026-12-06: own 2-choice menu (Selection / Full Screen), immediate + copy only. Old ML4W menu: screenshot.sh
+bind(mainMod .. " + P", exec(HYPRSCRIPTS .. "/screenshot-quick.sh"), { description = "Screenshot (copy)" })
+-- 2026-12-06: OCR text, QR scan, color picker, screen recording (press again to stop recording)
+bind(mainMod .. " + SHIFT + P", exec(HYPRSCRIPTS .. "/screen-tools.sh"), { description = "Screen tools" })
 
 -- Chrome instances
 for i = 1, 3 do
