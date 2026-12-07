@@ -125,16 +125,17 @@ This repo **is** `~/.config`. A strict `.gitignore` keeps everything else in
 
 | Keys | Action |
 |---|---|
-| `SUPER+Tab` | App launcher / search (press again to close) |
+| `SUPER+I` | App launcher / search (press again to close) |
 | `SUPER+Return` | Terminal |
-| `SUPER+R` | File manager |
+| `SUPER+K` | File manager |
 | `SUPER+W` / `SUPER+B` | Browser |
 | `SUPER+C` | VS Code |
 | `SUPER+F1` / `F2` / `F3` | Separate Chrome instances |
 | `SUPER+V` | Clipboard history |
 | `SUPER+P` | Screenshot |
 | `SUPER+L` | Lock screen |
-| `SUPER+K` | Cast screen |
+| `SUPER+J` | Cast screen |
+| `SUPER+SHIFT+O` | Phone OTG on/off |
 | `SUPER+Z` | Plover steno on/off |
 | `SUPER+N` | Download mode (no sleep) |
 | `SUPER+SHIFT+W` | Change wallpaper |
@@ -174,10 +175,26 @@ on them does nothing (`hypr/scripts/waybar-workspaces.py`).
 | Keys | Action |
 |---|---|
 | `SUPER+1` … `SUPER+0` | Go to workspace 1–10 |
+| `SUPER+SHIFT+1` … `SUPER+SHIFT+0` | Move window to workspace 1–10 |
 | `ALT+U` / `ALT+O` | Previous / next workspace |
 | `SUPER+SHIFT+Tab` | Previous workspace |
 | `ALT+SHIFT+U` / `ALT+SHIFT+O` | Move window to previous / next workspace |
 | `SUPER+CTRL+↓` | Next empty workspace |
+
+### Virtual desktops
+
+Like Windows' virtual desktops: every desktop has its own workspaces 1–10, and
+all the workspace keys above act inside the current desktop
+(`hypr/lua/desktops.lua`). Desktop 1 is workspaces 1–10, desktop 2 is 11–20,
+and so on up to desktop 9. Once more than one desktop is in use, the bar shows
+`D1 D2 │` in front of the workspace numbers, with the current one in green.
+Going back to a desktop takes you to the workspace you last used there.
+
+| Keys | Action |
+|---|---|
+| `SUPER+CTRL+1` … `SUPER+CTRL+9` | Go to desktop 1–9 |
+| `SUPER+U` / `SUPER+O` | Previous / next desktop |
+| `SUPER+CTRL+SHIFT+1` … `9` | Send the window to desktop 1–9 (you stay here) |
 
 ### Two laptops
 

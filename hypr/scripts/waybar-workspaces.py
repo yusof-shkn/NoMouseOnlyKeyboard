@@ -6,6 +6,11 @@ have no option to turn that off. This prints the same numbers (1-5 always,
 plus any other workspace that exists) as Pango markup, so the bar only SHOWS
 workspaces; switching is keyboard-only (SUPER+1..0).
 
+Virtual desktops (2026-12-07, ~/.config/hypr/lua/desktops.lua): workspace ids
+1-10 are desktop 1, 11-20 desktop 2, and so on. Only the current desktop's
+workspaces are shown, numbered 1-10. Once more than one desktop is in use a
+"D1 D2 ..." part is shown in front, with the current desktop in green.
+
 Updates on Hyprland events from socket2. Used by the "custom/workspaces"
 module in ~/.config/waybar/themes/hacker/config.
 """
@@ -15,6 +20,7 @@ import socket
 import sys
 
 PERSISTENT = 5
+PER_DESKTOP = 10  # workspaces per virtual desktop, as in lua/desktops.lua
 COLORS = {
     "active": "#3ddc84",    # focused workspace (green)
     "visible": "#c9d4ce",   # shown on another monitor
@@ -43,6 +49,18 @@ def query(cmd):
     return json.loads(data)
 
 
+def split(ws_id):
+    """Workspace id -> (desktop, index 1-10)."""
+    return (ws_id - 1) // PER_DESKTOP + 1, (ws_id - 1) % PER_DESKTOP + 1
+
+
+def span(text, state):
+    attrs = f"foreground='{COLORS[state]}'"
+    if state == "active":
+        attrs += f" weight='bold' underline='low' underline_color='{COLORS['active']}'"
+    return f"<span {attrs}>{text}</span>"
+
+
 def render():
     try:
         workspaces = query("workspaces")
@@ -53,8 +71,18 @@ def render():
     visible = {m["activeWorkspace"]["id"] for m in monitors}
     windows = {w["id"]: w.get("windows", 0) for w in workspaces if w["id"] > 0}
 
+    desk = split(focused)[0] if focused and focused > 0 else 1
+    base_id = (desk - 1) * PER_DESKTOP
+
     parts = []
-    for i in sorted(set(range(1, PERSISTENT + 1)) | set(windows)):
+    in_use = {split(i)[0] for i, n in windows.items() if n > 0} | {desk}
+    if len(in_use) > 1 or desk != 1:
+        names = [span(f"D{d}", "active" if d == desk else "occupied") for d in sorted(in_use)]
+        parts.append(" ".join(names) + f"  <span foreground='{COLORS['empty']}'>│</span>")
+
+    own = {split(i)[1] for i in windows if split(i)[0] == desk}
+    for idx in sorted(set(range(1, PERSISTENT + 1)) | own):
+        i = base_id + idx
         if i == focused:
             state = "active"
         elif i in visible:
@@ -63,10 +91,7 @@ def render():
             state = "occupied"
         else:
             state = "empty"
-        attrs = f"foreground='{COLORS[state]}'"
-        if state == "active":
-            attrs += f" weight='bold' underline='low' underline_color='{COLORS['active']}'"
-        parts.append(f"<span {attrs}>{i}</span>")
+        parts.append(span(idx, state))
 
     print(json.dumps({"text": "  ".join(parts), "class": "workspaces"}), flush=True)
 

@@ -120,20 +120,23 @@ bind(mainMod .. " + S",            exec("~/.config/ml4w/scripts/ml4w-sidepad --i
 -- 2026-12-06 off: clashed with the screenshot key -- bind(mainMod .. " + SHIFT + S",    exec("~/.config/ml4w/scripts/ml4w-sidepad --select"),  { description = "Select Sidepad" })
 
 -- Workspaces (AZERTY number row, as in fr.conf)
+-- 2026-12-07: all workspace keys act inside the current virtual desktop (lua/desktops.lua).
+local desktops = require("lua.desktops")
 local azerty = { "ampersand", "eacute", "quotedbl", "apostrophe", "parenleft",
                  "minus", "egrave", "underscore", "ccedilla", "agrave" }
 for i = 1, 10 do
     local key = azerty[i]
-    bind(mainMod .. " + " .. key,            hl.dsp.focus({ workspace = tostring(i) }),       { description = "Open workspace " .. i })
-    bind(mainMod .. " + SHIFT + " .. key,    hl.dsp.window.move({ workspace = tostring(i) }), { description = "Move active window to workspace " .. i })
-    bind(mainMod .. " + CTRL + " .. key,     exec(HYPRSCRIPTS .. "/moveTo.sh " .. i),         { description = "Move all windows to workspace " .. i })
+    bind(mainMod .. " + " .. key,            function() desktops.focus(i) end, { description = "Open workspace " .. i })
+    bind(mainMod .. " + SHIFT + " .. key,    function() desktops.move(i) end,  { description = "Move active window to workspace " .. i })
+    bind(mainMod .. " + CTRL + " .. key,     function() hl.dispatch(exec(HYPRSCRIPTS .. "/moveTo.sh " .. desktops.id(i))) end,
+                                                                                { description = "Move all windows to workspace " .. i })
 end
 -- SUPER+Tab is free (app launcher moved to SUPER+I in custom.lua, 2026-12-04). Use SUPER+scroll for next workspace.
 -- bind(mainMod .. " + Tab",          hl.dsp.focus({ workspace = "m+1" }),   { description = "Open next workspace" })
-bind(mainMod .. " + SHIFT + Tab",  hl.dsp.focus({ workspace = "m-1" }),   { description = "Open previous workspace" })
-bind(mainMod .. " + mouse_down",   hl.dsp.focus({ workspace = "e+1" }),   { description = "Open next workspace" })
-bind(mainMod .. " + mouse_up",     hl.dsp.focus({ workspace = "e-1" }),   { description = "Open previous workspace" })
-bind(mainMod .. " + CTRL + down",  hl.dsp.focus({ workspace = "empty" }), { description = "Open the next empty workspace" })
+bind(mainMod .. " + SHIFT + Tab",  function() desktops.cycle(-1) end, { description = "Open previous workspace" })
+bind(mainMod .. " + mouse_down",   function() desktops.cycle(1) end,  { description = "Open next workspace" })
+bind(mainMod .. " + mouse_up",     function() desktops.cycle(-1) end, { description = "Open previous workspace" })
+bind(mainMod .. " + CTRL + down",  function() desktops.empty() end,   { description = "Open the next empty workspace" })
 
 -- Fn keys
 bind("XF86MonBrightnessUp",   exec("brightnessctl -q s +10%"),                         { description = "Increase brightness by 10%" })

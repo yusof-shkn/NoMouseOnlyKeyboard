@@ -15,21 +15,23 @@ end
 -- Apps
 -- App launcher / search: SUPER+D -> SUPER+Tab (2026-12-01) -> SUPER+I (2026-12-04). SUPER+D and SUPER+Tab are free.
 bind(mainMod .. " + I", exec(HYPRSCRIPTS .. "/launcher.sh"),            { description = "App launcher (search)" })
--- File manager: SUPER+E (keybindings.lua) -> SUPER+R (2026-12-01) -> SUPER+U (2026-12-04). SUPER+R is free.
-bind(mainMod .. " + U", exec("~/.config/ml4w/settings/filemanager.sh"),   { description = "Open the filemanager" })
+-- File manager: SUPER+E (keybindings.lua) -> SUPER+R (2026-12-01) -> SUPER+U (2026-12-04) -> SUPER+K (2026-12-07).
+-- SUPER+R and SUPER+U are free.
+bind(mainMod .. " + K", exec("~/.config/ml4w/settings/filemanager.sh"),   { description = "Open the filemanager" })
 bind(mainMod .. " + C", exec("code"),                                     { description = "VSCode" })
 bind(mainMod .. " + W", exec("~/.config/ml4w/settings/browser.sh"),       { description = "Browser" })
--- Cast / screen sharing (like Win+K on Windows)
+-- Cast / screen sharing (was SUPER+K like Win+K on Windows; SUPER+J since 2026-12-07)
 -- Using Flatpak build: native pacman build crashes (abort in libpulse.so.0,
 -- see journalctl) a few seconds into any WFD/Miracast session on pipewire-pulse.
-bind(mainMod .. " + K", exec("flatpak run org.gnome.NetworkDisplays"),    { description = "Cast screen" })
+bind(mainMod .. " + J", exec("flatpak run org.gnome.NetworkDisplays"),    { description = "Cast screen" })
 bind(mainMod .. " + L", exec("hyprlock"),                                 { description = "Lock screen" })
 
 -- Alt+P — focus the scrcpy/phone window
 bind("ALT + p", hl.dsp.focus({ window = "title:scrcpy" }),     { description = "Focus phone window (title)" })
 bind("ALT + p", hl.dsp.focus({ window = "class:^(scrcpy)$" }), { description = "Focus phone window (class)" })
 
-bind(mainMod .. " + O", exec(HYPRSCRIPTS .. "/toggle-phone-otg.sh"), { description = "Toggle phone OTG" })
+-- Phone OTG: SUPER+O -> SUPER+SHIFT+O (2026-12-07, SUPER+O is now "next desktop")
+bind(mainMod .. " + SHIFT + O", exec(HYPRSCRIPTS .. "/toggle-phone-otg.sh"), { description = "Toggle phone OTG" })
 bind(mainMod .. " + Z", exec(HYPRSCRIPTS .. "/plover-toggle.sh"),    { description = "Plover steno toggle" })
 
 -- Alt+Space — cycle between windows
@@ -68,18 +70,32 @@ bind("ALT + y", hl.dsp.window.pin(),                 { description = "Pin window
 bind(mainMod .. " + CTRL + left",  hl.dsp.window.move({ direction = "l" }), { description = "Move window left" })
 bind(mainMod .. " + CTRL + right", hl.dsp.window.move({ direction = "r" }), { description = "Move window right" })
 
--- Workspace switching: Alt+U previous, Alt+O next, Super+Number jump
-bind("ALT + u", hl.dsp.focus({ workspace = "r-1" }), { description = "Previous workspace" })
-bind("ALT + o", hl.dsp.focus({ workspace = "r+1" }), { description = "Next workspace" })
+-- Virtual desktops (2026-12-07, lua/desktops.lua): every desktop has its own workspaces 1..10.
+-- All workspace keys below act inside the current desktop.
+local desktops = require("lua.desktops")
+
+-- Workspace switching: Alt+U previous, Alt+O next, Super+Number jump (inside this desktop)
+bind("ALT + u", function() desktops.step(-1) end, { description = "Previous workspace" })
+bind("ALT + o", function() desktops.step(1) end,  { description = "Next workspace" })
 for i = 1, 10 do
-    bind(mainMod .. " + " .. (i % 10), hl.dsp.focus({ workspace = tostring(i) }), { description = "Workspace " .. i })
+    bind(mainMod .. " + " .. (i % 10),           function() desktops.focus(i) end, { description = "Workspace " .. i })
+    bind(mainMod .. " + SHIFT + " .. (i % 10),   function() desktops.move(i) end,  { description = "Move window to workspace " .. i })
 end
 
--- Move window to workspace
-bind("ALT + SHIFT + u",          hl.dsp.window.move({ workspace = "r-1" }), { description = "Move window to previous workspace" })
-bind("ALT + SHIFT + o",          hl.dsp.window.move({ workspace = "r+1" }), { description = "Move window to next workspace" })
-bind(mainMod .. " + ALT + left",  hl.dsp.window.move({ workspace = "r-1" }), { description = "Move window to previous workspace" })
-bind(mainMod .. " + ALT + right", hl.dsp.window.move({ workspace = "r+1" }), { description = "Move window to next workspace" })
+-- Move window to workspace (inside this desktop)
+bind("ALT + SHIFT + u",          function() desktops.step(-1, true) end, { description = "Move window to previous workspace" })
+bind("ALT + SHIFT + o",          function() desktops.step(1, true) end,  { description = "Move window to next workspace" })
+bind(mainMod .. " + ALT + left",  function() desktops.step(-1, true) end, { description = "Move window to previous workspace" })
+bind(mainMod .. " + ALT + right", function() desktops.step(1, true) end,  { description = "Move window to next workspace" })
+
+-- Desktops: Super+Ctrl+Number go to desktop N, Super+U / Super+O previous / next desktop,
+-- Super+Ctrl+Shift+Number send the active window to desktop N (you stay here).
+for d = 1, 9 do
+    bind(mainMod .. " + CTRL + " .. d,         function() desktops.go(d) end,   { description = "Desktop " .. d })
+    bind(mainMod .. " + CTRL + SHIFT + " .. d, function() desktops.send(d) end, { description = "Send window to desktop " .. d })
+end
+bind(mainMod .. " + U", function() desktops.shift(-1) end, { description = "Previous desktop" })
+bind(mainMod .. " + O", function() desktops.shift(1) end,  { description = "Next desktop" })
 
 -- Keyboard pointer (wl-kbptr): SUPER+M or Alt+M, floating mode (auto-detect targets).
 -- SUPER+M added 2026-12-01; it used to be "Maximize Window" (commented out in keybindings.lua).
